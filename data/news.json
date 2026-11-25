@@ -2,6 +2,14 @@
   {
     "date": "November 2026",
     "display_date": "2026.11",
+    "sort_date": "2026-11-25",
+    "tag": "AWARD",
+    "title": "Explore ACCESS computing allocation as Principal Investigator",
+    "html": "I received an <a href=\"https://allocations.access-ci.org/project-types\"><strong>Explore ACCESS</strong></a> computing allocation as <strong>Principal Investigator (PI)</strong> for <em>AI4Physics for Full-State Reconstruction from Sparse Point Measurements</em>. Thank you to the National Science Foundation (NSF) for supporting this research through ACCESS."
+  },
+  {
+    "date": "November 2026",
+    "display_date": "2026.11",
     "sort_date": "2026-11-16",
     "tag": "MILESTONE",
     "title": "Celebrating 100 citations",
