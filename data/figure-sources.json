@@ -2,6 +2,19 @@
   "page_numbering": "1-based PDF pages",
   "figures": [
     {
+      "id": "apod-2026",
+      "image": "assets/papers/apod-2026.png",
+      "source_title": "Observation Scheduling and Physical Correction for Partial Differential Equations with Sparse Data",
+      "source_kind": "author-posted arXiv paper PDF",
+      "figure_number": 1,
+      "page_number": 2,
+      "sha256": "3da4322800256e8b423f652ddc15d6c7d1a84592419dfca2092dd113f5c1f5c0",
+      "source_pdf_url": "https://arxiv.org/pdf/2612.13784v1",
+      "source_version": "arXiv v1, 7 December 2026",
+      "source_pdf_sha256": "33fb3c932a7d40bf921c2849331c51f4735436fa6dc7ff84e76d2f3fe83277b3",
+      "caption_verified": true
+    },
+    {
       "id": "scc-tvg",
       "image": "assets/papers/scc-tvg.png",
       "source_title": "Less Data, Better Timing: Student-Curriculum Coupling for VLM On-Policy Distillation in Temporal Video Grounding",

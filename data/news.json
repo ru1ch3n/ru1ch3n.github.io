@@ -1,5 +1,24 @@
 [
   {
+    "date": "December 2026",
+    "display_date": "2026.12",
+    "sort_date": "2026-12-11",
+    "tag": "AWARD",
+    "title": "Discover ACCESS computing allocation for LLM4SCI",
+    "html": "<a href=\"research.html#llm4sci\"><strong>LLM4SCI</strong></a> received a <a href=\"https://allocations.access-ci.org/project-types\">Discover ACCESS</a> computing allocation. I serve as <strong>Co-PI</strong> alongside Yuefan Deng, with Bertal H. Aktas as PI. Thank you to the National Science Foundation for supporting this work through ACCESS."
+  },
+  {
+    "date": "December 2026",
+    "display_date": "2026.12",
+    "sort_date": "2026-12-07",
+    "tag": "PAPER",
+    "title": "APOD preprint on observation scheduling and physical correction",
+    "html": "Our new <a href=\"https://arxiv.org/abs/2612.13784\"><strong>APOD preprint</strong></a>, which I led as first author, shows how a physics-based correction improves estimates of a flow’s initial vorticity from sparse measurements taken at the final time. <a href=\"https://arxiv.org/pdf/2612.13784\">[PDF]</a>",
+    "paper_ids": [
+      "apod-2026"
+    ]
+  },
+  {
     "date": "November 2026",
     "display_date": "2026.11",
     "sort_date": "2026-11-25",

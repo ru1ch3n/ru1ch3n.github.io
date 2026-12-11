@@ -4,6 +4,7 @@
 Edit the page copy below and the shared records in data/. Generated root HTML is
 committed so GitHub Pages can serve the website without a build workflow.
 """
+from datetime import date
 from pathlib import Path
 import argparse
 import html
@@ -18,7 +19,14 @@ SERVICE = json.loads((ROOT / 'data/service.json').read_text(encoding='utf-8'))
 COLLABORATORS = json.loads((ROOT / 'data/collaborators.json').read_text(encoding='utf-8'))
 ESC = html.escape
 COLLABORATOR_NAMES = re.compile(r'(?<!\w)(?:' + '|'.join(re.escape(name) for name in sorted(COLLABORATORS, key=len, reverse=True)) + r')(?!\w)')
-DATE = 'September 2026'
+LAST_UPDATED = {
+    'index.html': date(2026, 12, 11),
+    'bio.html': date(2026, 9, 30),
+    'research.html': date(2026, 12, 11),
+    'papers.html': date(2026, 12, 11),
+    'teaching.html': date(2026, 9, 9),
+    'news.html': date(2026, 12, 11),
+}
 PROFILES = [
     ('Google Scholar', 'https://scholar.google.com/citations?user=IBXYwoQAAAAJ'),
     ('GitHub', 'https://github.com/ru1ch3n'),
@@ -109,7 +117,7 @@ def page(filename, title, description, body, home=False):
   <main class="main" id="main" tabindex="-1">
     <header class="page-title"><h1>{heading}</h1>{pronunciation}</header>
     {body}
-    <footer class="footer"><p>© 2026 Ruichen Xu · Updated {DATE}</p><p>{link('Email', 'mailto:ruichen.xu@stonybrook.edu')} · {link('CV', 'assets/Ruichen_CV.pdf')}</p></footer>
+    <footer class="footer"><p>© 2026 Ruichen Xu · Updated {LAST_UPDATED[filename]:%B %Y}</p><p>{link('Email', 'mailto:ruichen.xu@stonybrook.edu')} · {link('CV', 'assets/Ruichen_CV.pdf')}</p></footer>
   </main>
 </div>
 </body>
@@ -204,12 +212,12 @@ home = f'''<section class="profile" aria-label="Profile and contact">
   <li><strong>Predictive representations for scientific data.</strong> Joint-embedding learning for PDE inference and multi-resolution graph representations.
   <span class="related">{link('SCOPE', 'https://arxiv.org/abs/2609.36527')} · {link('HP-JEPA', 'https://arxiv.org/abs/2608.00491')}</span></li>
   <li><strong>Physics-aware generation and optimization.</strong> Diffusion, simulated annealing, and LLM-guided search for physical systems and molecular design.
-  <span class="related">{link('APOD', 'research.html#generative')} · {link('RL-QESA', 'papers.html#rl-qesa')} · {link('Molecular optimization', 'research.html#molecules')}</span></li>
+  <span class="related">{link('APOD', 'papers.html#apod-2026')} · {link('RL-QESA', 'papers.html#rl-qesa')} · {link('Molecular optimization', 'research.html#molecules')}</span></li>
 </ul></section>
 <section aria-labelledby="news"><div class="section-top"><h2 id="news">News</h2>{link('All news', 'news.html')}</div>
 <div class="news-window" tabindex="0" role="region" aria-label="Recent news, scroll for older updates">{news_list(NEWS)}</div></section>
 <section aria-labelledby="selected-publications"><div class="section-top"><h2 id="selected-publications">Selected publications</h2>{link('All publications', 'papers.html')}</div>
-{paper_list([next(p for p in PAPERS if p['id'] == identifier) for identifier in ['scc-tvg', 'scope', 'pde-obs', 'tta-forecasting', 'hp-jepa', 'iaga', 'multistep-backmapping', 'discretization', 'kar-hnn', 'apod', 'dsfno']], selected=True)}
+{paper_list([next(p for p in PAPERS if p['id'] == identifier) for identifier in ['apod-2026', 'scc-tvg', 'scope', 'pde-obs', 'tta-forecasting', 'hp-jepa', 'iaga', 'multistep-backmapping', 'discretization', 'kar-hnn', 'apod', 'dsfno']], selected=True)}
 </section>
 <section aria-labelledby="academic-service"><div class="section-top"><h2 id="academic-service">Academic service</h2>{link('Reviewing experience', 'bio.html#service')}</div>
 {recognition()}
@@ -219,7 +227,7 @@ home = f'''<section class="profile" aria-label="Profile and contact">
 </section>'''
 page('index.html', 'Home', 'Ruichen Xu (Bill Xu), Ph.D. candidate at Stony Brook University. Research in scientific machine learning, neural operators, generative models, and optimization.', home, home=True)
 
-research = jump_links([('Partial observations', 'partialobs'), ('Representations', 'jepa'), ('Generative models', 'generative'), ('Molecular optimization', 'molecules'), ('Publications', 'publications')]) + '''
+research = jump_links([('Partial observations', 'partialobs'), ('Representations', 'jepa'), ('Generative models', 'generative'), ('Molecular optimization', 'molecules'), ('LLM4SCI', 'llm4sci'), ('Publications', 'publications')]) + '''
 <p>My research connects machine learning with scientific computing. I am particularly interested in learning from partial observations, representing physical structure, and evaluating models through reproducible experiments.</p>
 <section class="project" aria-labelledby="partialobs"><h2 id="partialobs">Partial observations &amp; neural operators</h2>
 <p>Many scientific systems are observed through sparse sensors or incomplete measurements. I study neural operators and inference methods that recover full fields from these observations, and how their predictions change across resolutions and observation patterns.</p>
@@ -242,11 +250,11 @@ research = jump_links([('Partial observations', 'partialobs'), ('Representations
 <section class="project" aria-labelledby="generative"><h2 id="generative">Physics-aware generation &amp; optimization</h2>
 <p>I develop sampling and optimization methods that incorporate physical constraints, combining diffusion models, simulated annealing, and reinforcement learning.</p>
 <ul>
-<li><strong>APOD.</strong> Adaptive PDE-observation diffusion for physics-constrained sampling.</li>
+<li><strong>APOD.</strong> We test when changing the weight on sparse measurements or correcting a prediction with a physical model improves the reconstruction of a PDE field.</li>
 <li><strong>RL-QESA.</strong> Reinforcement-learning quasi-equilibrium simulated annealing.</li>
 <li><strong>Structure-aware dynamics.</strong> Hamiltonian and symplectic learning, including Kolmogorov–Arnold representations and learning dynamics from position-only observations.</li>
 </ul>
-<p><a href="papers.html#apod">APOD paper</a> · <a href="papers.html#rl-qesa">RL-QESA paper</a> · <a href="papers.html#kar-hnn">KAR-HNN paper</a> · <a href="papers.html#vihn">Position-only dynamics</a></p>
+<p><a href="papers.html#apod-2026">APOD preprint</a> · <a href="papers.html#apod">APOD workshop paper</a> · <a href="papers.html#rl-qesa">RL-QESA paper</a> · <a href="papers.html#kar-hnn">KAR-HNN paper</a> · <a href="papers.html#vihn">Position-only dynamics</a></p>
 </section>
 <section class="project" aria-labelledby="molecules"><h2 id="molecules">Molecular generation &amp; LLM-guided search</h2>
 <p>My work in molecular design combines generative modeling and optimization under structural and validity constraints.</p>
@@ -254,6 +262,10 @@ research = jump_links([('Partial observations', 'partialobs'), ('Representations
 <p>LLM-proposed molecular edits are combined with simulated annealing for multi-objective structure-based drug design. Evaluation considers docking, QED, synthetic accessibility, diversity, and Pareto trade-offs.</p>
 <p class="project-meta">2025–present · LLMs · Simulated annealing · Molecular design</p>
 <p class="small">Related work: <a href="papers.html#iaga">GAGA: 3D molecular generation</a> · <a href="papers.html#multistep-backmapping">Generative backmapping of coarse-grained structures</a></p>
+</section>
+<section class="project" aria-labelledby="llm4sci"><h2 id="llm4sci">LLM4SCI: Evaluating Language Models for Molecular Design and Scientific Reasoning</h2>
+<p>We test whether molecular edits proposed by language models fit a target binding pocket and whether the models’ scientific conclusions hold up against independent calculations.</p>
+<p>Supported by a <a href="https://allocations.access-ci.org/project-types">Discover ACCESS</a> computing allocation for 2026–2027. Bertal H. Aktas (Harvard Medical School) is PI. Yuefan Deng and I serve as Co-PIs at Stony Brook University.</p>
 </section>
 <section aria-labelledby="publications"><h2 id="publications">Publications</h2><p>See the <a href="papers.html">complete publication list</a> for arXiv preprints, conference, journal, and workshop papers, and submitted manuscripts.</p></section>
 '''
@@ -343,9 +355,9 @@ page('news.html', 'News', 'Research, publication, teaching, and mentoring update
 
 # Retain the legacy introductory record with the same current homepage copy.
 (ROOT / 'data/intro.json').write_text(json.dumps({'html': link_collaborators(INTRO)}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-urls = ['https://ru1ch3n.github.io/' + ('' if name == 'index.html' else name) for name in ['index.html', 'bio.html', 'research.html', 'papers.html', 'teaching.html', 'news.html']]
-updated_urls = {'https://ru1ch3n.github.io/' + name for name in ['', 'bio.html', 'papers.html', 'news.html']}
-(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url}</loc><lastmod>{"2026-09-30" if url in updated_urls else "2026-09-09"}</lastmod></url>\n' for url in urls) + '</urlset>\n', encoding='utf-8')
+urls = {('https://ru1ch3n.github.io/' + ('' if name == 'index.html' else name)): updated
+        for name, updated in LAST_UPDATED.items()}
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url}</loc><lastmod>{updated}</lastmod></url>\n' for url, updated in urls.items()) + '</urlset>\n', encoding='utf-8')
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--stage', action='store_true', help='Copy the published site to dist/ for private review.')
