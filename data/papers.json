@@ -29,10 +29,14 @@
     "id": "scc-tvg",
     "title": "Less Data, Better Timing: Student-Curriculum Coupling for VLM On-Policy Distillation in Temporal Video Grounding",
     "authors_html": "Jiacheng Qiu, Yunsoo Kim, <strong>Ruichen Xu</strong>, Jian Luo, Petar M. Djurić, Sima Mofakham",
-    "venue": "arXiv:2609.40055 · 2026",
-    "category": "preprints",
-    "year": 2026,
+    "venue": "ICLR 2027 · Accepted",
+    "category": "conference",
+    "year": 2027,
     "links": [
+      {
+        "label": "OpenReview",
+        "url": "https://openreview.net/forum?id=uzKM6hiPQp"
+      },
       {
         "label": "arXiv",
         "url": "https://arxiv.org/abs/2609.40055"
@@ -84,10 +88,14 @@
     "id": "pde-obs",
     "title": "PDE-OBS: Controlled Evaluation Across Observation Patterns",
     "authors_html": "<strong>Ruichen Xu</strong>, Siyao Wang, Fang Wan, Jiacheng Qiu, Wenhan Gao, Jiaxing Zhang, Linsey Pang, Ravid Shwartz-Ziv, Yann LeCun, Yuefan Deng",
-    "venue": "arXiv:2609.36521 · 2026",
-    "category": "preprints",
-    "year": 2026,
+    "venue": "ICLR 2027 · Accepted",
+    "category": "conference",
+    "year": 2027,
     "links": [
+      {
+        "label": "OpenReview",
+        "url": "https://openreview.net/forum?id=HeRiQIEY54"
+      },
       {
         "label": "arXiv",
         "url": "https://arxiv.org/abs/2609.36521"

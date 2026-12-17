@@ -20,12 +20,12 @@ COLLABORATORS = json.loads((ROOT / 'data/collaborators.json').read_text(encoding
 ESC = html.escape
 COLLABORATOR_NAMES = re.compile(r'(?<!\w)(?:' + '|'.join(re.escape(name) for name in sorted(COLLABORATORS, key=len, reverse=True)) + r')(?!\w)')
 LAST_UPDATED = {
-    'index.html': date(2026, 12, 11),
+    'index.html': date(2026, 12, 17),
     'bio.html': date(2026, 9, 30),
     'research.html': date(2026, 12, 11),
-    'papers.html': date(2026, 12, 11),
+    'papers.html': date(2026, 12, 17),
     'teaching.html': date(2026, 9, 9),
-    'news.html': date(2026, 12, 11),
+    'news.html': date(2026, 12, 17),
 }
 PROFILES = [
     ('Google Scholar', 'https://scholar.google.com/citations?user=IBXYwoQAAAAJ'),

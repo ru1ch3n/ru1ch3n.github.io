@@ -14,7 +14,7 @@ The September 2026 redesign takes its layout cues from [Chenyu You’s academic 
 - `news.html` — research timeline
 - `assets/academic.css` — shared responsive academic layout
 - `assets/Ruichen_CV.pdf` — current curriculum vitae
-- `data/papers.json` — 22 bibliography records, including 8 arXiv preprints and 1 submitted manuscript
+- `data/papers.json` — 22 bibliography records, including 6 arXiv preprints and 1 submitted manuscript
 - `data/news.json` — news records migrated from the existing site
 - `data/collaborators.json` — verified collaborator homepages and individual institutional profiles linked throughout the site
 - `data/service.json` — conference, journal, and workshop reviewing, plus the ICML 2026 Gold Reviewer recognition
